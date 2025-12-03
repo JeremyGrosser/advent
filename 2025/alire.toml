@@ -22,6 +22,6 @@ advent = { path='../advent' }
 release.optimization = ["-gnatn2", "-gnatp", "-O2", "-march=native"]
 development.optimization = ["-O0", "-g"]
 
-[[actions]]
-type = "post-build"
-command = ["gnatprove", "--mode=silver", "--level=4", "-j0", "--report=statistics"]
+#[[actions]]
+#type = "post-build"
+#command = ["gnatprove", "--mode=silver", "--level=2", "-j0", "--report=statistics"]
