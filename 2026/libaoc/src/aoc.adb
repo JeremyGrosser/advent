@@ -2,6 +2,7 @@ with Ada.Command_Line;
 with Ada.Directories;
 with Ada.Text_IO;
 with Ada.Text_IO.Text_Streams;
+with GNAT.OS_Lib;
 
 package body AOC is
    type Any_String is access String;
@@ -109,14 +110,29 @@ package body AOC is
    procedure Log
       (Message : String)
    is
+      use Ada.Text_IO;
       ESC : constant Character := Character'Val (16#1B#);
    begin
-      Ada.Text_IO.Put (ESC & "[1m"); --  Bold
-      Ada.Text_IO.Put (ESC & "[32m"); --  Green
-      Ada.Text_IO.Put (Message);
-      Ada.Text_IO.Put (ESC & "[0m");
-      Ada.Text_IO.New_Line;
+      Put (ESC & "[1m"); --  Bold
+      Put (ESC & "[32m"); --  Green
+      Put (Message);
+      Put (ESC & "[0m");
+      New_Line;
    end Log;
+
+   procedure Show_Help is
+      use Ada.Text_IO;
+   begin
+      Put ("Usage: ");
+      Put (Ada.Command_Line.Command_Name);
+      Put (" [filename]");
+      New_Line;
+      GNAT.OS_Lib.OS_Exit (1);
+   end Show_Help;
 begin
-   Open (Ada.Command_Line.Argument (1));
+   if Ada.Command_Line.Argument_Count >= 1 then
+      Open (Ada.Command_Line.Argument (1));
+   else
+      Show_Help;
+   end if;
 end AOC;
