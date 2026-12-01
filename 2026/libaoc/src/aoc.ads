@@ -15,4 +15,7 @@ package AOC is
 
    procedure Put_Integer
       (I : Integer);
+
+   procedure Log
+      (Message : String);
 end AOC;

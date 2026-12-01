@@ -27,7 +27,7 @@ procedure Day1 is
    M : Container_Maps.Map;
    N : Container_Id;
    V : Container_Vectors.Vector;
-   Result : Positive := 1;
+   Result : Positive;
 begin
    loop
       while not AOC.End_Of_Input and then AOC.Peek not in '0' .. '9' loop
@@ -51,9 +51,19 @@ begin
 
    Sorting.Sort (V);
 
+   Result := 1;
+   for I in Last_Index (V) - 2 .. Last_Index (V) loop
+      Result := Result * Natural (V (I).Id);
+   end loop;
+
+   AOC.Log ("Part 1");
+   AOC.Put_Integer (Result);
+
+   Result := 1;
    for I in 1 .. 3 loop
       Result := Result * Natural (V (I).Id);
    end loop;
 
+   AOC.Log ("Part 2");
    AOC.Put_Integer (Result);
 end Day1;

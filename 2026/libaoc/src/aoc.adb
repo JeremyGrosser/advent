@@ -106,6 +106,17 @@ package body AOC is
       Ada.Text_IO.Put_Line (To_String (I));
    end Put_Integer;
 
+   procedure Log
+      (Message : String)
+   is
+      ESC : constant Character := Character'Val (16#1B#);
+   begin
+      Ada.Text_IO.Put (ESC & "[1m"); --  Bold
+      Ada.Text_IO.Put (ESC & "[32m"); --  Green
+      Ada.Text_IO.Put (Message);
+      Ada.Text_IO.Put (ESC & "[0m");
+      Ada.Text_IO.New_Line;
+   end Log;
 begin
    Open (Ada.Command_Line.Argument (1));
 end AOC;
