@@ -24,7 +24,7 @@ package body AOC is
 
    function End_Of_Input
       return Boolean
-   is (Cursor >= Text'Last);
+   is (Cursor > Text'Last);
 
    function Peek
       return Character
@@ -60,6 +60,7 @@ package body AOC is
       N : Integer;
    begin
       if Peek = '-' then
+         Advance;
          Negate := -1;
       end if;
 
@@ -79,6 +80,11 @@ package body AOC is
       I : Natural := S'Last;
       N : Integer := abs X;
    begin
+      if X = 0 then
+         S (I) := '0';
+         return S (I .. I);
+      end if;
+
       while I in S'First + 1 .. S'Last and then N > 0 loop
          S (I) := Character'Val (Character'Pos ('0') + N mod 10);
          N := N / 10;
@@ -86,11 +92,11 @@ package body AOC is
       end loop;
 
       if X < 0 then
-         I := I - 1;
          S (I) := '-';
+         I := I - 1;
       end if;
 
-      return S (I .. S'Last);
+      return S (I + 1 .. S'Last);
    end To_String;
 
    procedure Put_Integer

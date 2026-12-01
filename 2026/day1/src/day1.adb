@@ -29,10 +29,12 @@ procedure Day1 is
    V : Container_Vectors.Vector;
    Result : Positive := 1;
 begin
-   while not AOC.End_Of_Input loop
-      while AOC.Peek not in '0' .. '9' loop
+   loop
+      while not AOC.End_Of_Input and then AOC.Peek not in '0' .. '9' loop
          AOC.Advance;
       end loop;
+
+      exit when AOC.End_Of_Input;
 
       N := Container_Id (AOC.Get_Integer);
 
