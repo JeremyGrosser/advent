@@ -47,9 +47,37 @@ procedure Day2 is
       return N;
    end Distance;
 
+   type Waypoint_Array is array (Waypoint) of Natural;
+
+   No_Waypoints : exception;
+   function Max_Distance
+      (W      : Waypoint;
+       Counts : Waypoint_Array)
+       return Waypoint
+   is
+      D : Natural;
+      Max : Natural := 0;
+      Max_To : Waypoint;
+   begin
+      for To in Counts'Range loop
+         D := Distance (W, To);
+         if Counts (To) > 0 and then D > Max then
+            Max_To := To;
+            Max := D;
+         end if;
+      end loop;
+      if Max = 0 then
+         raise No_Waypoints;
+      else
+         return Max_To;
+      end if;
+   end Max_Distance;
+
+   Count : Waypoint_Array := (others => 0);
+
    Current  : Waypoint := Red;
    Next     : Waypoint;
-   D : Natural;
+   D        : Natural;
    Traveled : Natural := 0;
    Ch       : Character;
 begin
@@ -61,12 +89,30 @@ begin
          when Invalid_Waypoint =>
             exit;
       end;
+      Count (Next) := Count (Next) + 1;
       D := Distance (Current, Next);
       Traveled := Traveled + D;
-      AOC.Log (Current'Image & " to " & Next'Image & " distance=" & D'Image);
       Current := Next;
    end loop;
 
    AOC.Log ("Part 1");
+   AOC.Put_Integer (Traveled);
+   Current := Red;
+   Traveled := 0;
+
+   loop
+      begin
+         Next := Max_Distance (Current, Count);
+      exception
+         when No_Waypoints =>
+            exit;
+      end;
+      D := Distance (Current, Next);
+      Traveled := Traveled + D;
+      Count (Next) := Count (Next) - 1;
+      Current := Next;
+   end loop;
+
+   AOC.Log ("Part 2");
    AOC.Put_Integer (Traveled);
 end Day2;

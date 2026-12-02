@@ -16,6 +16,3 @@ libaoc = "~0.1.0-dev"
 
 [[pins]]
 libaoc = { path='../libaoc' }
-
-[build-switches]
-development.optimization = ["-Og"]
