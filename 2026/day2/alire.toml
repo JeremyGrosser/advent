@@ -1,0 +1,21 @@
+name = "day2"
+description = ""
+version = "0.1.0-dev"
+
+authors = ["Jeremy Grosser"]
+maintainers = ["Jeremy Grosser <jeremy@synack.me>"]
+maintainers-logins = ["JeremyGrosser"]
+licenses = "BSD-3-Clause"
+website = ""
+tags = []
+
+executables = ["day2"]
+
+[[depends-on]]
+libaoc = "~0.1.0-dev"
+
+[[pins]]
+libaoc = { path='../libaoc' }
+
+[build-switches]
+development.optimization = ["-Og"]
