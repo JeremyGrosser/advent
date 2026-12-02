@@ -83,12 +83,8 @@ procedure Day2 is
 begin
    while not AOC.End_Of_Input loop
       Ch := AOC.Next;
-      begin
-         Next := To_Waypoint (Ch);
-      exception
-         when Invalid_Waypoint =>
-            exit;
-      end;
+      exit when Ch = ASCII.LF;
+      Next := To_Waypoint (Ch);
       Count (Next) := Count (Next) + 1;
       D := Distance (Current, Next);
       Traveled := Traveled + D;
