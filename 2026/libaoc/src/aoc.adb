@@ -53,6 +53,19 @@ package body AOC is
       return Ch;
    end Next;
 
+   procedure Seek
+      (Count : Integer;
+       From  : Seek_From := Current)
+   is
+   begin
+      if From = First then
+         Cursor := Text'First;
+      elsif From = Last then
+         Cursor := Text'Last;
+      end if;
+      Cursor := Cursor + Count;
+   end Seek;
+
    function Get_Integer
       return Integer
    is
