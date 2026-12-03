@@ -86,6 +86,19 @@ package body AOC is
       return Negate * X;
    end Get_Integer;
 
+   function Line_Length
+      return Natural
+   is
+      Start : constant Natural := Cursor;
+      Length : Natural := 0;
+   begin
+      while Next /= ASCII.LF loop
+         Length := Length + 1;
+      end loop;
+      Cursor := Start;
+      return Length;
+   end Line_Length;
+
    function To_String
       (X : Integer)
       return String

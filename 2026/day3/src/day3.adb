@@ -1,9 +1,15 @@
-pragma Ada_2022;
 pragma Style_Checks ("M120");
-with Ada.Containers.Ordered_Maps;
 with AOC;
 
 procedure Day3 is
+   Width : constant Natural := AOC.Line_Length;
+   Height : constant Natural := Width; --  Assume square input
+
+   subtype Column is Integer range 0 .. Width;
+   subtype Row is Integer range 0 .. Width;
+
+   type Grid_Array is array (Row, Column) of Boolean;
+
    type Axis is (Y, X);
    type Position is array (Axis) of Integer;
    type Rectangle is record
@@ -27,13 +33,24 @@ procedure Day3 is
       return Natural
    is (R.Bottom_Right (X) - R.Top_Left (X) + 1);
 
-   package Position_Maps is new Ada.Containers.Ordered_Maps
-      (Key_Type     => Position,
-       Element_Type => Character);
-   use Position_Maps;
+   function Contains
+      (This : Grid_Array;
+       Item : Position)
+       return Boolean
+   is (Item (Y) in Row'Range and then
+       Item (X) in Column'Range and then
+       This (Item (Y), Item (X)));
+
+   procedure Insert
+      (This : in out Grid_Array;
+       Item : Position)
+   is
+   begin
+      This (Item (Y), Item (X)) := True;
+   end Insert;
 
    function Contains
-      (This : Position_Maps.Map;
+      (This : Grid_Array;
        R    : Rectangle)
        return Boolean
    is
@@ -51,30 +68,26 @@ procedure Day3 is
          (Y => R.Bottom_Right (Y),
           X => R.Bottom_Right (X) - K);
    begin
-      return (Position_Maps.Contains (This, Top_Left) and then
-              Position_Maps.Contains (This, Top_Right) and then
-              Position_Maps.Contains (This, Bottom_Left) and then
-              Position_Maps.Contains (This, Bottom_Right));
+      return (Contains (This, Top_Left) and then
+              Contains (This, Top_Right) and then
+              Contains (This, Bottom_Left) and then
+              Contains (This, Bottom_Right));
    end Contains;
 
-   Grid : Position_Maps.Map := Empty_Map;
+   Grid : Grid_Array := (others => (others => False));
    Ch : Character;
    P : Position := (0, 0);
    Result : Natural := 0;
-   Width : Natural := 0;
-   Height : Natural := 1;
 begin
    while not AOC.End_Of_Input loop
       Ch := AOC.Next;
       case Ch is
          when '#' =>
-            Insert (Grid, P, Ch);
+            Insert (Grid, P);
             P (X) := P (X) + 1;
          when '.' =>
             P (X) := P (X) + 1;
          when ASCII.LF =>
-            Width := P (X);
-            Height := Height + 1;
             P (X) := 0;
             P (Y) := P (Y) + 1;
          when others =>
@@ -82,19 +95,21 @@ begin
       end case;
    end loop;
 
-   for Cursor in Iterate (Grid) loop
-      declare
-         Pos : constant Position := Key (Cursor);
-         R : Rectangle := (Pos, Pos, 0);
-      begin
-         loop
-            Extend (R, 1);
-            exit when R.Bottom_Right > P;
-            if Contains (Grid, R) then
-               Result := Result + 1;
-            end if;
-         end loop;
-      end;
+   for PX in 0 .. Width loop
+      for PY in 0 .. Height loop
+         declare
+            Pos : constant Position := (Y => PY, X => PX);
+            R : Rectangle := (Pos, Pos, 0);
+         begin
+            loop
+               Extend (R, 1);
+               exit when R.Bottom_Right > P;
+               if Contains (Grid, R) then
+                  Result := Result + 1;
+               end if;
+            end loop;
+         end;
+      end loop;
    end loop;
 
    AOC.Log ("Part 1");

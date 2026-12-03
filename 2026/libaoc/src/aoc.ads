@@ -16,6 +16,9 @@ package AOC is
    function End_Of_Input
       return Boolean;
 
+   function Line_Length
+      return Natural;
+
    function Get_Integer
       return Integer;
 

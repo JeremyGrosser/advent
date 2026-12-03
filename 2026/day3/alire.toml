@@ -16,3 +16,6 @@ libaoc = "~0.1.0-dev"
 
 [[pins]]
 libaoc = { path='../libaoc' }
+
+[build-switches]
+release.optimization = ["-O3", "-march=native", "-gnatn2", "-gnatp"]
